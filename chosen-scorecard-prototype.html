@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Chosen Scorecard | Rise Rooted</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FDF8F4;
+    --ember: #E85D20;
+    --tangerine: #F2823A;
+    --violet: #6B3FA0;
+    --plum: #3D2459;
+    --ink: #2B2B2B;
+    --line: rgba(61,36,89,.18);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 28px 22px 80px; }
+
+  .label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--ember);
+  }
+
+  header { display:flex; justify-content:space-between; align-items:baseline; padding-bottom:22px; }
+  .wordmark { font-family:'Cormorant Garamond', serif; font-weight:600; font-size:20px; color:var(--plum); letter-spacing:.02em; }
+  .wordmark span { color:var(--ember); }
+
+  .forge-line { margin: 6px 0 40px; }
+  .forge-track { position:relative; height:2px; background:var(--line); }
+  .forge-fill { position:absolute; left:0; top:0; height:2px; background:var(--ember); width:0%; transition: width .5s cubic-bezier(.4,0,.2,1); }
+  .forge-stages { display:flex; justify-content:space-between; margin-top:9px; }
+  .forge-stages .st {
+    font-family:'Space Mono', monospace; font-size:9.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--plum); opacity:.42; transition: opacity .4s, color .4s;
+  }
+  .forge-stages .st.lit { opacity:1; color:var(--ember); }
+
+  .screen { display:none; animation: rise .45s cubic-bezier(.2,.7,.3,1); }
+  .screen.on { display:block; }
+  @keyframes rise { from { opacity:0; transform:translateY(14px);} to { opacity:1; transform:none;} }
+  @media (prefers-reduced-motion: reduce) { .screen { animation:none; } .forge-fill { transition:none; } }
+
+  h1 {
+    font-family:'Cormorant Garamond', serif; font-weight:500;
+    font-size: clamp(38px, 7vw, 54px); line-height:1.06; color:var(--plum);
+    margin: 14px 0 20px;
+  }
+  h1 em { font-style:italic; color:var(--ember); }
+  h2 {
+    font-family:'Cormorant Garamond', serif; font-weight:500;
+    font-size: clamp(30px, 5.6vw, 40px); line-height:1.1; color:var(--plum);
+    margin: 12px 0 16px;
+  }
+  .intro p { margin-bottom:16px; max-width:54ch; }
+  .small { font-size:14.5px; color:#6d6d6d; }
+
+  .field-label {
+    display:block; font-family:'Space Mono', monospace; font-size:11px;
+    letter-spacing:.16em; text-transform:uppercase; color:var(--plum);
+    margin: 26px 0 8px;
+  }
+  input[type=text], input[type=email] {
+    width:100%; max-width:380px; display:block;
+    padding:14px 16px; border:1px solid var(--line); background:#fff;
+    font-family:'Source Serif 4', serif; font-size:17px; color:var(--ink);
+  }
+  input:focus-visible { outline:3px solid var(--violet); outline-offset:1px; }
+
+  .btn {
+    display:inline-block; border:none; cursor:pointer;
+    background:var(--ember); color:#fff;
+    font-family:'Space Mono', monospace; font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+    padding:16px 28px; margin-top:26px;
+    transition: background .2s, transform .15s;
+  }
+  .btn:hover { background:var(--plum); }
+  .btn:focus-visible { outline:3px solid var(--violet); outline-offset:3px; }
+  .btn:active { transform:translateY(1px); }
+  .btn.ghost { background:transparent; color:var(--plum); border:1px solid var(--plum); }
+  .btn.ghost:hover { background:var(--plum); color:#fff; }
+
+
+  .qcount { margin-bottom:14px; display:block; }
+  .qtext {
+    font-family:'Cormorant Garamond', serif; font-weight:500;
+    font-size: clamp(27px, 5.2vw, 36px); line-height:1.15; color:var(--plum);
+    margin-bottom:30px; min-height: 2.3em;
+  }
+  .opts { display:flex; flex-direction:column; gap:12px; }
+  .opt {
+    text-align:left; cursor:pointer; background:#fff;
+    border:1px solid var(--line); padding:17px 19px;
+    font-family:'Source Serif 4', serif; font-size:16.5px; line-height:1.45; color:var(--ink);
+    transition: border-color .15s, transform .12s, box-shadow .15s;
+    width:100%;
+  }
+  .opt:hover { border-color:var(--ember); transform:translateX(4px); box-shadow: -4px 0 0 0 var(--ember); }
+  .opt:focus-visible { outline:3px solid var(--violet); outline-offset:2px; }
+  .back {
+    background:none; border:none; cursor:pointer; margin-top:26px;
+    font-family:'Space Mono', monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#8a8a8a;
+  }
+  .back:hover { color:var(--plum); }
+
+  .stage-name {
+    font-family:'Cormorant Garamond', serif; font-weight:500; font-style:italic;
+    font-size: clamp(56px, 12vw, 88px); line-height:1; color:var(--ember); margin:8px 0 6px;
+  }
+  .stage-sub { font-size:15px; color:#6d6d6d; margin-bottom:28px; }
+  .read p { margin-bottom:16px; max-width:56ch; }
+  .thisweek {
+    border-left:3px solid var(--tangerine); padding:4px 0 4px 18px; margin:26px 0;
+  }
+  .thisweek .label { color:var(--tangerine); display:block; margin-bottom:6px; }
+
+  .confirm {
+    background:var(--plum); color:#fff; padding:26px; margin-top:38px;
+  }
+  .confirm .label { color:var(--tangerine); }
+  .confirm p { color:rgba(255,255,255,.85); font-size:15.5px; margin-top:10px; max-width:50ch; }
+  .confirm input { max-width:100%; border:none; margin-top:14px; }
+  .fineprint { font-size:12.5px; color:rgba(255,255,255,.55); margin-top:12px; }
+
+  .proto-note {
+    margin-top:44px; padding-top:18px; border-top:1px solid var(--line);
+    font-family:'Space Mono', monospace; font-size:10.5px; letter-spacing:.08em; color:#9a8f88; text-transform:uppercase;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="wordmark">RISE ROOT<span>ED.</span></div>
+    <div class="label">The Chosen Scorecard</div>
+  </header>
+
+  <div class="forge-line" aria-hidden="true">
+    <div class="forge-track"><div class="forge-fill" id="fill"></div></div>
+    <div class="forge-stages">
+      <span class="st" data-st="0">Raw</span>
+      <span class="st" data-st="1">Formed</span>
+      <span class="st" data-st="2">Refined</span>
+      <span class="st" data-st="3">Ignited</span>
+      <span class="st" data-st="4">Chosen</span>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <section class="screen on intro" id="s-intro">
+    <span class="label">Two minutes · Twelve questions</span>
+    <h1>Does your ideal client actually know <em>why</em> to choose you?</h1>
+    <p>Most service businesses aren't struggling to get seen. They're struggling to be understood. This scorecard finds where your positioning leaks, and places your brand at one of the five Forge stages.</p>
+    <p class="small">Answer honestly. The result is only useful if the answers are true.</p>
+    <label class="field-label" for="fname">First, what should I call you?</label>
+    <input type="text" id="fname" placeholder="First name" autocomplete="given-name">
+    <button class="btn" onclick="start()">Start the scorecard</button>
+  </section>
+
+  <!-- QUESTION -->
+  <section class="screen" id="s-q">
+    <span class="label qcount" id="qcount"></span>
+    <div class="qtext" id="qtext"></div>
+    <div class="opts" id="opts"></div>
+    <button class="back" id="backbtn" onclick="goBack()">&larr; Previous question</button>
+  </section>
+
+  <!-- EMAIL, BEFORE RESULT -->
+  <section class="screen" id="s-email">
+    <span class="label">That's all twelve</span>
+    <h2 id="emailhead">Where should I send your result?</h2>
+    <p style="max-width:52ch;">Your stage shows on screen straight away. The email version is the full one-page read: where the leak is, what it's costing, and the order to fix it in. Yours to keep.</p>
+    <label class="field-label" for="email">Email</label>
+    <input type="email" id="email" placeholder="you@yourbusiness.com.au" autocomplete="email">
+    <button class="btn" onclick="submitEmail()">Show my result</button>
+    <p class="small" style="margin-top:20px;">Insights when there's something worth saying. Unsubscribe anytime. No countdown timers, ever.</p>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen" id="s-result">
+    <span class="label" id="resultlabel">Your brand is at</span>
+    <div class="stage-name" id="stagename"></div>
+    <div class="stage-sub" id="stagesub"></div>
+    <div class="read" id="read"></div>
+    <div class="thisweek">
+      <span class="label">This week</span>
+      <div id="thisweek"></div>
+    </div>
+    <div class="confirm" id="confirm"></div>
+    <button class="btn ghost" onclick="restart()" style="margin-top:28px;">Take it again</button>
+    <div class="proto-note">Prototype v3 · Name-first flow · Email as result delivery, required · Kit integration mocked</div>
+  </section>
+</div>
+
+<script>
+// {name} tokens are replaced at render; used sparingly, twice across twelve questions.
+const QS = [
+  ["If a right-fit client landed on your website today, how quickly could they say who you're for and why you're different?",
+   ["Within seconds. It's explicit on the first screen.","They'd get there after some reading.","They'd know what we do, but not why us.","Honestly, they'd struggle."]],
+  ["Where does most of your new work come from?",
+   ["A healthy mix: referrals, content, inbound enquiry.","Mostly referrals, with some inbound starting to build.","Almost entirely referrals.","It's slowed everywhere and I'm not sure why."]],
+  ["Think about your last five enquiries{, name}. How many were the kind of client you actually want?",
+   ["All or nearly all of them.","About half.","One or two.","I can't remember the last right-fit enquiry."]],
+  ["If we asked your best client why they chose you over the alternatives, what would they say?",
+   ["They'd name something specific that only we do.","They'd say we came recommended.","They'd say we seemed professional and trustworthy.","I genuinely don't know."]],
+  ["Every client has a moment of doubt before they hire. Do you know what yours is?",
+   ["Yes, and our messaging speaks to it directly.","I have a rough sense of it.","I've never thought about it that way.","No idea."]],
+  ["How do conversations about price usually go?",
+   ["Smoothly. The value is framed before the number arrives.","Some pushback, and we can usually justify it.","We discount more often than we'd like.","We win and lose mostly on price."]],
+  ["When you lose work you wanted, why does it usually happen?",
+   ["We rarely lose the work we actually want.","A competitor was cheaper.","The client 'went another way' and we never find out why.","We usually don't even know we were being compared."]],
+  ["Does your website say anything your three closest competitors couldn't also say?",
+   ["Yes. Whole sections could only be us.","A few lines here and there.","It's mostly interchangeable, if I'm honest.","I've never looked at it that way."]],
+  ["How does your marketing content get made?",
+   ["From a documented strategy built on how our clients decide.","A loose plan we mostly stick to.","In bursts, when someone has time.","There's not much getting made."]],
+  ["If you doubled your marketing spend tomorrow, what would happen?",
+   ["More of the right clients. The message works, spend is fuel.","More enquiries, probably the same mixed quality.","Honestly, I'm not sure it would change much.","We wouldn't know where to put it."]],
+  ["What happens after a great client result?",
+   ["It's captured as a case study or testimonial and put to work.","We sometimes get a testimonial.","It lives in our heads and nowhere else.","Nothing, we move to the next job."]],
+  ["Last one{, name}. Do the words on your website sound like you on your best day, or like a business trying to sound like a business?",
+   ["Like us. Clients have said so.","Close, but not quite.","Generic but professional.","I avoid sending people there."]]
+];
+
+const STAGES = [
+  { name:"Raw", band:[0,8], sub:"Stage one of five on the Forge line",
+    read:["Nothing here says the work is bad. It almost never is at this stage. What it says is that everything around the work is undefined: who it's for, why you over the alternatives, and what a client should feel certain about before they call.","Right now your growth depends entirely on people who already know you, because a stranger has nothing to hold onto."],
+    week:"Write one sentence that names who you're for and the moment they need you. Not a tagline. A test. If you can't write it, that's the finding." },
+  { name:"Formed", band:[9,15], sub:"Stage two of five on the Forge line",
+    read:["The pieces exist: you can talk about what you do, there's a website, work comes in. What's missing is coherence. The website says what you do without saying why you, referrals arrive pre-sold while strangers bounce, and price conversations are harder than your work deserves.","The gap isn't effort. It's that the pieces were built one at a time, each answering a different question."],
+    week:"Ask three past clients one question, \u201Cwhat made you choose us?\u201D, and write down their exact words. The distance between their answer and your homepage is your positioning gap, measured." },
+  { name:"Refined", band:[16,23], sub:"Stage three of five on the Forge line",
+    read:["The most frustrating stage on the line: you know exactly what makes you different, and your market doesn't. The thinking is clear on the inside and hasn't made it to the outside.","The usual symptoms: enquiries that are close but not quite right, losing work to businesses you know you're better than, and a website that undersells what actually happens when someone hires you."],
+    week:"Put your homepage's first screen next to the way your best client describes you. If the client's version is sharper, and at this stage it almost always is, that's the leak." },
+  { name:"Ignited", band:[24,30], sub:"Stage four of five on the Forge line",
+    read:["The positioning works: right-fit enquiries arrive, price conversations hold, you win the work you want. What's missing is compounding.","Results leave with the client instead of being captured, referrals happen instead of being engineered, and the brand grows about as fast as your personal capacity and no faster."],
+    week:"Capture one testimonial with a number in it. Fifteen minutes on a wrap call. That single asset works harder than a month of posting." },
+  { name:"Chosen", band:[31,36], sub:"Stage five of five. The one the methodology is named for",
+    read:["You're the brand people pick before price enters the conversation. Genuinely rare, and worth saying plainly.","The job from here isn't fixing. It's protecting what makes you chosen while you scale, because dilution is quiet and it starts exactly when things are going well: a broader audience here, a hire who softens the voice there."],
+    week:"Write down the three things a client would miss most if you disappeared. That list is what every future decision has to protect." }
+];
+
+let idx = 0;
+let answers = [];
+let firstName = "";
+let capturedEmail = "";
+
+function personalise(text){
+  return text.replace("{, name}", firstName ? ", " + firstName : "");
+}
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  const el = document.getElementById(id);
+  el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  window.scrollTo({top:0});
+}
+function setFill(pct, litStage){
+  document.getElementById('fill').style.width = pct + '%';
+  document.querySelectorAll('.forge-stages .st').forEach(s=>{
+    s.classList.toggle('lit', litStage !== null && Number(s.dataset.st) <= litStage);
+  });
+}
+function start(){
+  firstName = document.getElementById('fname').value.trim().split(' ')[0] || "";
+  idx = 0; answers = []; capturedEmail = "";
+  renderQ(); show('s-q');
+}
+function renderQ(){
+  document.getElementById('qcount').textContent = 'Question ' + String(idx+1).padStart(2,'0') + ' / 12';
+  document.getElementById('qtext').textContent = personalise(QS[idx][0]);
+  const opts = document.getElementById('opts');
+  opts.innerHTML = '';
+  QS[idx][1].forEach((t, oi)=>{
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.textContent = t;
+    btn.onclick = ()=>answer(3 - oi);
+    opts.appendChild(btn);
+  });
+  document.getElementById('backbtn').style.visibility = idx === 0 ? 'hidden' : 'visible';
+  setFill((idx / 12) * 100, null);
+}
+function answer(score){
+  answers[idx] = score;
+  idx++;
+  if (idx < QS.length) { renderQ(); }
+  else { emailScreen(); }
+}
+function goBack(){ if(idx > 0){ idx--; renderQ(); } }
+function emailScreen(){
+  document.getElementById('emailhead').textContent =
+    firstName ? "Where should I send your result, " + firstName + "?" : "Where should I send your result?";
+  setFill(100, null);
+  show('s-email');
+}
+function submitEmail(){
+  const em = document.getElementById('email').value.trim();
+  if(!em || !em.includes('@')){
+    document.getElementById('email').focus();
+    return;
+  }
+  capturedEmail = em;
+  // In production: Tally/Zapier passes name, email, score, stage to Kit here.
+  result();
+}
+function result(){
+  const total = answers.reduce((a,b)=>a+b,0);
+  const stage = STAGES.findIndex(s => total >= s.band[0] && total <= s.band[1]);
+  const st = STAGES[stage];
+  document.getElementById('resultlabel').textContent =
+    (firstName ? firstName + ", your" : "Your") + " brand is at";
+  document.getElementById('stagename').textContent = st.name;
+  document.getElementById('stagesub').textContent = st.sub + ' \u00b7 score ' + total + ' of 36';
+  document.getElementById('read').innerHTML = st.read.map(t=>'<p>'+t+'</p>').join('');
+  document.getElementById('thisweek').textContent = st.week;
+
+  const confirmEl = document.getElementById('confirm');
+  confirmEl.innerHTML =
+    '<span class="label">On its way</span>' +
+    '<p>The full one-page read for ' + st.name + ' is heading to <strong style="color:#fff">' + capturedEmail + '</strong>. If it\u2019s not there in a few minutes, check the folder emails go to die in.</p>' +
+    '<div class="fineprint">Prototype: in production this is sent by Kit, triggered by the stage tag.</div>';
+  setFill(((stage + 1) / 5) * 100, stage);
+  show('s-result');
+}
+function restart(){ setFill(0, null); show('s-intro'); }
+</script>
+</body>
+</html>

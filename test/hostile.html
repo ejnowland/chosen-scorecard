@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chosen Scorecard - Isolation Test (Hostile CSS)</title>
+<style>
+  /* Deliberately hostile global styles, standing in for a messy Webflow site. */
+  * { line-height: 2 !important; box-sizing: content-box; }
+  body { font-family: "Comic Sans MS", cursive; color: red; background: yellow; margin: 40px; }
+  h1, h2 { margin: 40px; color: blue; text-decoration: underline; }
+  p { font-size: 22px; }
+  a, span, div { font-family: "Comic Sans MS", cursive; }
+  button { border-radius: 20px; background: lime !important; border: 4px dashed purple; padding: 2px; text-transform: none !important; }
+  input { border: 5px dashed green; padding: 0; }
+  label { display: inline !important; }
+</style>
+</head>
+<body>
+<h1>Hostile host page heading</h1>
+<p>This page loads deliberately aggressive global CSS (forced line-height, colours, fonts, button and input resets, even <code>!important</code> rules) to prove the widget's styles stay isolated inside <code>#chosen-scorecard</code>. It should render pixel-for-pixel the same as <a href="index.html">the clean test page</a>.</p>
+<div id="chosen-scorecard"></div>
+<script src="../dist/scorecard.min.js"></script>
+</body>
+</html>
