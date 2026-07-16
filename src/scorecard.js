@@ -10,9 +10,9 @@
   // CONFIG - fill in real values before release. See README.md.
   // ---------------------------------------------------------------------
   var RRSC_CONFIG = {
-    kitApiKey: "KIT_PUBLIC_API_KEY",
-    kitFormId: "KIT_FORM_ID",
-    stageTags: { Raw: 0, Formed: 0, Refined: 0, Ignited: 0, Chosen: 0 }, // Kit tag IDs
+    kitApiKey: "-Kae07o3EddJW-dtaDeOCQ",
+    kitFormId: "9689426",
+    stageTags: { Raw: 21217041, Formed: 21217045, Refined: 21217051, Ignited: 21217052, Chosen: 21217056 }, // Kit tag IDs
     debug: false
   };
 
