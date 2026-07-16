@@ -18,10 +18,10 @@ In Webflow, add an Embed element (or drop this into the page's custom code) wher
 
 ```html
 <div id="chosen-scorecard"></div>
-<script src="https://cdn.jsdelivr.net/gh/{user}/{repo}@v1.0.0/dist/scorecard.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/ejnowland/chosen-scorecard@v1.0.0/dist/scorecard.min.js"></script>
 ```
 
-Replace `{user}/{repo}` with your GitHub username and repo name once you've pushed this. Bump the `@v1.0.0` tag whenever you release a new version (see below). The widget does nothing if `#chosen-scorecard` isn't on the page, so it's safe to leave the script loaded site-wide if you ever want it on multiple pages.
+Bump the `@v1.0.0` tag whenever you release a new version (see below). The widget does nothing if `#chosen-scorecard` isn't on the page, so it's safe to leave the script loaded site-wide if you ever want it on multiple pages.
 
 ## Kit (ConvertKit) configuration
 
@@ -83,10 +83,10 @@ Every question has 4 options, scored 3/2/1/0 top to bottom. Pick the same positi
 3. Commit both files.
 4. Tag the release: `git tag v1.0.1` (bump the version).
 5. Push with tags: `git push origin main --tags`.
-6. The new build is live at `https://cdn.jsdelivr.net/gh/{user}/{repo}@v1.0.1/dist/scorecard.min.js`. jsDelivr caches by tag, so a given tag's URL never changes once published, meaning old embeds pinned to an old tag keep working.
+6. The new build is live at `https://cdn.jsdelivr.net/gh/ejnowland/chosen-scorecard@v1.0.1/dist/scorecard.min.js`. jsDelivr caches by tag, so a given tag's URL never changes once published, meaning old embeds pinned to an old tag keep working.
 7. Update the Webflow embed's `@v1.0.1` to match, and republish the Webflow site.
 
-jsDelivr can take a few minutes to pick up a brand new tag. If the new file doesn't show up right away, purge the cache: `https://purge.jsdelivr.net/gh/{user}/{repo}@v1.0.1/dist/scorecard.min.js`.
+jsDelivr can take a few minutes to pick up a brand new tag. If the new file doesn't show up right away, purge the cache: `https://purge.jsdelivr.net/gh/ejnowland/chosen-scorecard@v1.0.1/dist/scorecard.min.js`.
 
 ### Re-minifying
 
