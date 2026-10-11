@@ -1,5 +1,5 @@
 /*!
- * The Chosen Scorecard - embeddable quiz widget for riserooted.com.au
+ * The Chosen Scorecard - embeddable quiz widget for emnowland.com.au
  * Self-mounts into <div id="chosen-scorecard"></div>. Vanilla JS, no dependencies.
  * Source of truth for copy, scoring and flow: chosen-scorecard-prototype.html
  */
@@ -78,62 +78,65 @@
   // matching it is the only reliable way to guarantee isolation.
   var CSS = [
     "#chosen-scorecard {",
-    "  --rrsc-cream: #FDF8F4; --rrsc-ember: #E85D20; --rrsc-tangerine: #F2823A;",
-    "  --rrsc-violet: #6B3FA0; --rrsc-plum: #3D2459; --rrsc-ink: #2B2B2B; --rrsc-line: rgba(61,36,89,.18);",
-    "  background: var(--rrsc-cream) !important; color: var(--rrsc-ink) !important;",
-    "  font-family: 'Source Serif 4', Georgia, serif !important; font-size: 17px !important; line-height: 1.6 !important;",
+    "  --rrsc-paper: #F4F5FA; --rrsc-tint: #E6E9FF; --rrsc-blue: #2B3BFF; --rrsc-orange: #FF6B1F;",
+    "  --rrsc-ink: #0D1024; --rrsc-muted: #555B7A; --rrsc-line: rgba(13,16,36,.14);",
+    "  --rrsc-display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif; --rrsc-body: 'Figtree', system-ui, sans-serif;",
+    "  --rrsc-serif: 'Castoro', Georgia, serif; --rrsc-mono: 'JetBrains Mono', ui-monospace, monospace;",
+    "  background: var(--rrsc-paper) !important; color: var(--rrsc-ink) !important;",
+    "  font-family: var(--rrsc-body) !important; font-size: 17px !important; line-height: 1.6 !important;",
     "  text-align: left !important;",
     "}",
     "#chosen-scorecard, #chosen-scorecard * { margin: 0 !important; padding: 0 !important; box-sizing: border-box !important; text-decoration: none !important; text-shadow: none !important; float: none !important; list-style: none !important; }",
-    "#chosen-scorecard p, #chosen-scorecard span, #chosen-scorecard div, #chosen-scorecard section, #chosen-scorecard label, #chosen-scorecard button, #chosen-scorecard input { line-height: 1.6 !important; font-family: 'Source Serif 4', Georgia, serif !important; font-size: 17px !important; font-weight: 400 !important; text-transform: none !important; border-radius: 0 !important; }",
+    "#chosen-scorecard p, #chosen-scorecard span, #chosen-scorecard div, #chosen-scorecard section, #chosen-scorecard label, #chosen-scorecard button, #chosen-scorecard input { line-height: 1.6 !important; font-family: var(--rrsc-body) !important; font-size: 17px !important; font-weight: 400 !important; text-transform: none !important; border-radius: 0 !important; letter-spacing: 0 !important; }",
     "#chosen-scorecard .rrsc-wrap { max-width: 640px !important; margin: 0 auto !important; padding: 28px 22px 80px !important; }",
-    "#chosen-scorecard .rrsc-label { font-family: 'Space Mono', monospace !important; font-size: 11px !important; letter-spacing: .18em !important; text-transform: uppercase !important; color: var(--rrsc-ember) !important; margin: 0 !important; padding: 0 !important; }",
+    "#chosen-scorecard .rrsc-label { font-family: var(--rrsc-mono) !important; font-size: 11px !important; font-weight: 500 !important; letter-spacing: .16em !important; text-transform: uppercase !important; color: var(--rrsc-blue) !important; margin: 0 !important; padding: 0 !important; }",
     "#chosen-scorecard .rrsc-header { display: flex !important; justify-content: space-between !important; align-items: baseline !important; padding-bottom: 22px !important; margin: 0 !important; }",
-    "#chosen-scorecard .rrsc-wordmark { font-family: 'Cormorant Garamond', serif !important; font-weight: 600 !important; font-size: 20px !important; color: var(--rrsc-plum) !important; letter-spacing: .02em !important; }",
-    "#chosen-scorecard .rrsc-wordmark .rrsc-accent { color: var(--rrsc-ember) !important; }",
+    "#chosen-scorecard .rrsc-wordmark { font-family: var(--rrsc-display) !important; font-variation-settings: 'wdth' 84 !important; font-weight: 800 !important; font-size: 22px !important; color: var(--rrsc-ink) !important; letter-spacing: -.03em !important; line-height: 1 !important; }",
+    "#chosen-scorecard .rrsc-wordmark .rrsc-accent { font-family: var(--rrsc-display) !important; font-weight: 800 !important; font-size: 22px !important; color: var(--rrsc-orange) !important; line-height: 1 !important; }",
     "#chosen-scorecard .rrsc-forge-line { margin: 6px 0 40px !important; }",
-    "#chosen-scorecard .rrsc-forge-track { position: relative !important; height: 2px !important; background: var(--rrsc-line) !important; }",
-    "#chosen-scorecard .rrsc-forge-fill { position: absolute !important; left: 0 !important; top: 0 !important; height: 2px !important; background: var(--rrsc-ember) !important; width: 0% !important; transition: width .5s cubic-bezier(.4,0,.2,1) !important; }",
+    "#chosen-scorecard .rrsc-forge-track { position: relative !important; height: 4px !important; background: var(--rrsc-tint) !important; border-radius: 999px !important; overflow: hidden !important; }",
+    "#chosen-scorecard .rrsc-forge-fill { position: absolute !important; left: 0 !important; top: 0 !important; height: 4px !important; background: var(--rrsc-orange) !important; width: 0% !important; transition: width .5s cubic-bezier(.4,0,.2,1) !important; }",
     "#chosen-scorecard .rrsc-forge-stages { display: flex !important; justify-content: space-between !important; margin-top: 9px !important; }",
-    "#chosen-scorecard .rrsc-forge-stages .rrsc-st { font-family: 'Space Mono', monospace !important; font-size: 9.5px !important; letter-spacing: .14em !important; text-transform: uppercase !important; color: var(--rrsc-plum) !important; opacity: .42 !important; transition: opacity .4s, color .4s !important; }",
-    "#chosen-scorecard .rrsc-forge-stages .rrsc-st.rrsc-lit { opacity: 1 !important; color: var(--rrsc-ember) !important; }",
+    "#chosen-scorecard .rrsc-forge-stages .rrsc-st { font-family: var(--rrsc-mono) !important; font-size: 9.5px !important; letter-spacing: .14em !important; text-transform: uppercase !important; color: var(--rrsc-muted) !important; opacity: .6 !important; transition: opacity .4s, color .4s !important; }",
+    "#chosen-scorecard .rrsc-forge-stages .rrsc-st.rrsc-lit { opacity: 1 !important; color: var(--rrsc-blue) !important; }",
     "#chosen-scorecard .rrsc-screen { display: none !important; animation: rrsc-rise .45s cubic-bezier(.2,.7,.3,1) !important; }",
     "#chosen-scorecard .rrsc-screen.rrsc-on { display: block !important; }",
     "@keyframes rrsc-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }",
     "@media (prefers-reduced-motion: reduce) { #chosen-scorecard .rrsc-screen { animation: none !important; } #chosen-scorecard .rrsc-forge-fill { transition: none !important; } }",
-    "#chosen-scorecard h1 { font-family: 'Cormorant Garamond', serif !important; font-weight: 500 !important; font-size: clamp(38px, 7vw, 54px) !important; line-height: 1.06 !important; color: var(--rrsc-plum) !important; margin: 14px 0 20px !important; }",
-    "#chosen-scorecard h1 em { font-style: italic !important; color: var(--rrsc-ember) !important; }",
-    "#chosen-scorecard h2 { font-family: 'Cormorant Garamond', serif !important; font-weight: 500 !important; font-size: clamp(30px, 5.6vw, 40px) !important; line-height: 1.1 !important; color: var(--rrsc-plum) !important; margin: 12px 0 16px !important; }",
+    "#chosen-scorecard h1 { font-family: var(--rrsc-display) !important; font-variation-settings: 'wdth' 84 !important; font-weight: 700 !important; font-size: clamp(36px, 7vw, 52px) !important; line-height: 1.04 !important; letter-spacing: -.025em !important; color: var(--rrsc-ink) !important; margin: 14px 0 20px !important; }",
+    "#chosen-scorecard h1 em { font-family: var(--rrsc-serif) !important; font-style: italic !important; font-weight: 400 !important; letter-spacing: 0 !important; color: var(--rrsc-ink) !important; background: linear-gradient(transparent 58%, var(--rrsc-orange) 58% 92%, transparent 92%) !important; padding: 0 .06em !important; }",
+    "#chosen-scorecard h2 { font-family: var(--rrsc-display) !important; font-variation-settings: 'wdth' 84 !important; font-weight: 700 !important; font-size: clamp(28px, 5.4vw, 38px) !important; line-height: 1.08 !important; letter-spacing: -.02em !important; color: var(--rrsc-ink) !important; margin: 12px 0 16px !important; }",
     "#chosen-scorecard .rrsc-intro p { margin-bottom: 16px !important; max-width: 54ch !important; }",
-    "#chosen-scorecard .rrsc-small { font-size: 14.5px !important; color: #6d6d6d !important; }",
-    "#chosen-scorecard .rrsc-field-label { display: block !important; font-family: 'Space Mono', monospace !important; font-size: 11px !important; letter-spacing: .16em !important; text-transform: uppercase !important; color: var(--rrsc-plum) !important; margin: 26px 0 8px !important; }",
-    "#chosen-scorecard .rrsc-input { width: 100% !important; max-width: 380px !important; display: block !important; padding: 14px 16px !important; border: 1px solid var(--rrsc-line) !important; background: #fff !important; font-family: 'Source Serif 4', serif !important; font-size: 17px !important; color: var(--rrsc-ink) !important; margin: 0 !important; }",
-    "#chosen-scorecard .rrsc-input:focus-visible { outline: 3px solid var(--rrsc-violet) !important; outline-offset: 1px !important; }",
-    "#chosen-scorecard .rrsc-btn { display: inline-block !important; border: none !important; cursor: pointer !important; background: var(--rrsc-ember) !important; color: #fff !important; font-family: 'Space Mono', monospace !important; font-size: 12px !important; letter-spacing: .16em !important; text-transform: uppercase !important; padding: 16px 28px !important; margin-top: 26px !important; transition: background .2s, transform .15s !important; }",
-    "#chosen-scorecard .rrsc-btn:hover { background: var(--rrsc-plum) !important; }",
-    "#chosen-scorecard .rrsc-btn:focus-visible { outline: 3px solid var(--rrsc-violet) !important; outline-offset: 3px !important; }",
+    "#chosen-scorecard .rrsc-small { font-size: 14.5px !important; color: var(--rrsc-muted) !important; }",
+    "#chosen-scorecard .rrsc-field-label { display: block !important; font-family: var(--rrsc-mono) !important; font-size: 11px !important; font-weight: 500 !important; letter-spacing: .14em !important; text-transform: uppercase !important; color: var(--rrsc-ink) !important; margin: 26px 0 8px !important; }",
+    "#chosen-scorecard .rrsc-input { width: 100% !important; max-width: 380px !important; display: block !important; padding: 14px 16px !important; border: 1.5px solid var(--rrsc-line) !important; border-radius: 10px !important; background: #fff !important; font-family: var(--rrsc-body) !important; font-size: 17px !important; color: var(--rrsc-ink) !important; margin: 0 !important; }",
+    "#chosen-scorecard .rrsc-input:focus { border-color: var(--rrsc-blue) !important; }",
+    "#chosen-scorecard .rrsc-input:focus-visible { outline: 3px solid var(--rrsc-tint) !important; outline-offset: 1px !important; }",
+    "#chosen-scorecard .rrsc-btn { display: inline-block !important; border: none !important; cursor: pointer !important; background: var(--rrsc-orange) !important; color: var(--rrsc-ink) !important; font-family: var(--rrsc-mono) !important; font-size: 13px !important; font-weight: 500 !important; letter-spacing: .12em !important; text-transform: uppercase !important; padding: 17px 28px !important; margin-top: 26px !important; transition: background .2s, color .2s, transform .15s !important; }",
+    "#chosen-scorecard .rrsc-btn:hover { background: var(--rrsc-blue) !important; color: #fff !important; }",
+    "#chosen-scorecard .rrsc-btn:focus-visible { outline: 3px solid var(--rrsc-blue) !important; outline-offset: 3px !important; }",
     "#chosen-scorecard .rrsc-btn:active { transform: translateY(1px) !important; }",
     "#chosen-scorecard .rrsc-btn:disabled { opacity: .55 !important; cursor: default !important; }",
-    "#chosen-scorecard .rrsc-btn.rrsc-ghost { background: transparent !important; color: var(--rrsc-plum) !important; border: 1px solid var(--rrsc-plum) !important; }",
-    "#chosen-scorecard .rrsc-btn.rrsc-ghost:hover { background: var(--rrsc-plum) !important; color: #fff !important; }",
+    "#chosen-scorecard .rrsc-btn.rrsc-ghost { background: transparent !important; color: var(--rrsc-ink) !important; border: 1.5px solid var(--rrsc-ink) !important; }",
+    "#chosen-scorecard .rrsc-btn.rrsc-ghost:hover { background: var(--rrsc-ink) !important; color: #fff !important; }",
     "#chosen-scorecard .rrsc-qcount { margin-bottom: 14px !important; display: block !important; }",
-    "#chosen-scorecard .rrsc-qtext { font-family: 'Cormorant Garamond', serif !important; font-weight: 500 !important; font-size: clamp(27px, 5.2vw, 36px) !important; line-height: 1.15 !important; color: var(--rrsc-plum) !important; margin-bottom: 30px !important; min-height: 2.3em !important; }",
+    "#chosen-scorecard .rrsc-qtext { font-family: var(--rrsc-display) !important; font-variation-settings: 'wdth' 84 !important; font-weight: 700 !important; font-size: clamp(25px, 5vw, 34px) !important; line-height: 1.12 !important; letter-spacing: -.02em !important; color: var(--rrsc-ink) !important; margin-bottom: 30px !important; min-height: 2.3em !important; }",
     "#chosen-scorecard .rrsc-opts { display: flex !important; flex-direction: column !important; gap: 12px !important; }",
-    "#chosen-scorecard .rrsc-opt { text-align: left !important; cursor: pointer !important; background: #fff !important; border: 1px solid var(--rrsc-line) !important; padding: 17px 19px !important; font-family: 'Source Serif 4', serif !important; font-size: 16.5px !important; line-height: 1.45 !important; color: var(--rrsc-ink) !important; transition: border-color .15s, transform .12s, box-shadow .15s !important; width: 100% !important; margin: 0 !important; }",
-    "#chosen-scorecard .rrsc-opt:hover { border-color: var(--rrsc-ember) !important; transform: translateX(4px) !important; box-shadow: -4px 0 0 0 var(--rrsc-ember) !important; }",
-    "#chosen-scorecard .rrsc-opt:focus-visible { outline: 3px solid var(--rrsc-violet) !important; outline-offset: 2px !important; }",
-    "#chosen-scorecard .rrsc-back { background: none !important; border: none !important; cursor: pointer !important; margin-top: 26px !important; font-family: 'Space Mono', monospace !important; font-size: 11px !important; letter-spacing: .14em !important; text-transform: uppercase !important; color: #8a8a8a !important; }",
-    "#chosen-scorecard .rrsc-back:hover { color: var(--rrsc-plum) !important; }",
-    "#chosen-scorecard .rrsc-back:focus-visible { outline: 3px solid var(--rrsc-violet) !important; outline-offset: 2px !important; }",
-    "#chosen-scorecard .rrsc-stage-name { font-family: 'Cormorant Garamond', serif !important; font-weight: 500 !important; font-style: italic !important; font-size: clamp(56px, 12vw, 88px) !important; line-height: 1 !important; color: var(--rrsc-ember) !important; margin: 8px 0 6px !important; }",
-    "#chosen-scorecard .rrsc-stage-sub { font-size: 15px !important; color: #6d6d6d !important; margin-bottom: 28px !important; }",
+    "#chosen-scorecard .rrsc-opt { text-align: left !important; cursor: pointer !important; background: #fff !important; border: 1.5px solid var(--rrsc-line) !important; border-radius: 12px !important; padding: 17px 19px !important; font-family: var(--rrsc-body) !important; font-size: 16.5px !important; font-weight: 500 !important; line-height: 1.45 !important; color: var(--rrsc-ink) !important; transition: border-color .15s, transform .12s, background .15s !important; width: 100% !important; margin: 0 !important; }",
+    "#chosen-scorecard .rrsc-opt:hover { border-color: var(--rrsc-blue) !important; background: var(--rrsc-tint) !important; transform: translateX(4px) !important; }",
+    "#chosen-scorecard .rrsc-opt:focus-visible { outline: 3px solid var(--rrsc-blue) !important; outline-offset: 2px !important; }",
+    "#chosen-scorecard .rrsc-back { background: none !important; border: none !important; cursor: pointer !important; margin-top: 26px !important; font-family: var(--rrsc-mono) !important; font-size: 11px !important; letter-spacing: .12em !important; text-transform: uppercase !important; color: var(--rrsc-muted) !important; }",
+    "#chosen-scorecard .rrsc-back:hover { color: var(--rrsc-blue) !important; }",
+    "#chosen-scorecard .rrsc-back:focus-visible { outline: 3px solid var(--rrsc-blue) !important; outline-offset: 2px !important; }",
+    "#chosen-scorecard .rrsc-stage-name { display: table !important; font-family: var(--rrsc-serif) !important; font-weight: 400 !important; font-style: italic !important; font-size: clamp(56px, 12vw, 88px) !important; line-height: 1.05 !important; color: var(--rrsc-ink) !important; background: linear-gradient(transparent 58%, var(--rrsc-orange) 58% 90%, transparent 90%) !important; padding: 0 .06em !important; margin: 8px 0 10px !important; }",
+    "#chosen-scorecard .rrsc-stage-sub { font-size: 15px !important; color: var(--rrsc-muted) !important; margin-bottom: 28px !important; }",
     "#chosen-scorecard .rrsc-read p { margin-bottom: 16px !important; max-width: 56ch !important; }",
-    "#chosen-scorecard .rrsc-thisweek { border-left: 3px solid var(--rrsc-tangerine) !important; padding: 4px 0 4px 18px !important; margin: 26px 0 !important; }",
-    "#chosen-scorecard .rrsc-thisweek .rrsc-label { color: var(--rrsc-tangerine) !important; display: block !important; margin-bottom: 6px !important; }",
-    "#chosen-scorecard .rrsc-confirm { background: var(--rrsc-plum) !important; color: #fff !important; padding: 26px !important; margin-top: 38px !important; }",
-    "#chosen-scorecard .rrsc-confirm .rrsc-label { color: var(--rrsc-tangerine) !important; }",
-    "#chosen-scorecard .rrsc-confirm p { color: rgba(255,255,255,.85) !important; font-size: 15.5px !important; margin-top: 10px !important; max-width: 50ch !important; }",
-    "#chosen-scorecard .rrsc-fineprint { font-size: 12.5px !important; color: rgba(255,255,255,.55) !important; margin-top: 12px !important; }"
+    "#chosen-scorecard .rrsc-thisweek { background: #fff !important; border-left: 4px solid var(--rrsc-orange) !important; border-radius: 0 12px 12px 0 !important; padding: 18px 20px !important; margin: 26px 0 !important; }",
+    "#chosen-scorecard .rrsc-thisweek .rrsc-label { display: block !important; margin-bottom: 6px !important; }",
+    "#chosen-scorecard .rrsc-confirm { background: var(--rrsc-tint) !important; color: var(--rrsc-ink) !important; border-radius: 16px !important; padding: 26px !important; margin-top: 38px !important; }",
+    "#chosen-scorecard .rrsc-confirm p { color: var(--rrsc-ink) !important; font-size: 15.5px !important; margin-top: 10px !important; max-width: 50ch !important; }",
+    "#chosen-scorecard .rrsc-confirm strong { font-weight: 700 !important; color: var(--rrsc-ink) !important; font-size: inherit !important; }",
+    "#chosen-scorecard .rrsc-fineprint { font-size: 12.5px !important; color: var(--rrsc-muted) !important; margin-top: 12px !important; }"
   ].join("\n");
 
   // ---------------------------------------------------------------------
@@ -143,11 +146,11 @@
     var links = document.querySelectorAll('link[href*="fonts.googleapis.com"]');
     var combined = "";
     for (var i = 0; i < links.length; i++) combined += links[i].href;
-    var hasAll = /Cormorant/i.test(combined) && /Source\+?Serif/i.test(combined) && /Space\+?Mono/i.test(combined);
+    var hasAll = /Bricolage/i.test(combined) && /Castoro/i.test(combined) && /Figtree/i.test(combined) && /JetBrains/i.test(combined);
     if (hasAll) return;
     var link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Mono:wght@400;700&display=swap";
+    link.href = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Castoro:ital@0;1&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap";
     document.head.appendChild(link);
   }
 
@@ -183,7 +186,7 @@
     container.innerHTML =
       '<div class="rrsc-wrap">' +
         '<header class="rrsc-header">' +
-          '<div class="rrsc-wordmark">RISE ROOT<span class="rrsc-accent">ED.</span></div>' +
+          '<div class="rrsc-wordmark">em nowland<span class="rrsc-accent">.</span></div>' +
           '<div class="rrsc-label">The Chosen Scorecard</div>' +
         '</header>' +
         '<div class="rrsc-forge-line" aria-hidden="true">' +
@@ -197,7 +200,7 @@
           '</div>' +
         '</div>' +
         '<section class="rrsc-screen rrsc-on rrsc-intro" id="rrsc-s-intro">' +
-          '<span class="rrsc-label">Two minutes · Twelve questions</span>' +
+          '<span class="rrsc-label">Twelve questions · About three minutes</span>' +
           '<h1>Does your ideal client actually know <em>why</em> to choose you?</h1>' +
           "<p>Most service businesses aren't struggling to get seen. They're struggling to be understood. This scorecard finds where your positioning leaks, and places your brand at one of the five Forge stages.</p>" +
           '<p class="rrsc-small">Answer honestly. The result is only useful if the answers are true.</p>' +
@@ -393,9 +396,13 @@
       stagesubEl.textContent = st.sub + " · score " + res.total + " of 36";
       readEl.innerHTML = st.read.map(function (t) { return "<p>" + t + "</p>"; }).join("");
       thisweekEl.textContent = st.week;
-      confirmEl.innerHTML =
-        '<span class="rrsc-label">On its way</span>' +
-        "<p>The full one-page read for " + st.name + " is heading to <strong style=\"color:#fff\">" + capturedEmail + "</strong>. If it’s not there in a few minutes, check the folder emails go to die in.</p>";
+      confirmEl.innerHTML = '<span class="rrsc-label">On its way</span><p></p>';
+      var confirmP = confirmEl.querySelector("p");
+      var emailStrong = document.createElement("strong");
+      emailStrong.textContent = capturedEmail;
+      confirmP.appendChild(document.createTextNode("The full one-page read for " + st.name + " is heading to "));
+      confirmP.appendChild(emailStrong);
+      confirmP.appendChild(document.createTextNode(". If it’s not there in a few minutes, check the folder emails go to die in."));
       setFill(((stageIndex + 1) / 5) * 100, stageIndex);
       show("rrsc-s-result");
     }

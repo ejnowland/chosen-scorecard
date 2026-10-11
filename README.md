@@ -1,6 +1,6 @@
 # The Chosen Scorecard
 
-Embeddable quiz widget for riserooted.com.au. Vanilla JS, no framework, self-mounts into a single `<div>`, isolated CSS so it survives being dropped into a Webflow page.
+Embeddable quiz widget for emnowland.com.au. Vanilla JS, no framework, self-mounts into a single `<div>`, isolated CSS so it survives being dropped into a Webflow page.
 
 Source of truth for all copy, scoring and flow is `chosen-scorecard-prototype.html`. The widget is a direct, verbatim port of it.
 
@@ -18,10 +18,10 @@ In Webflow, add an Embed element (or drop this into the page's custom code) wher
 
 ```html
 <div id="chosen-scorecard"></div>
-<script src="https://cdn.jsdelivr.net/gh/ejnowland/chosen-scorecard@v1.0.0/dist/scorecard.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/ejnowland/chosen-scorecard@v1.1.0/dist/scorecard.min.js"></script>
 ```
 
-Bump the `@v1.0.0` tag whenever you release a new version (see below). The widget does nothing if `#chosen-scorecard` isn't on the page, so it's safe to leave the script loaded site-wide if you ever want it on multiple pages.
+Bump the `@v1.1.0` tag whenever you release a new version (see below). The widget does nothing if `#chosen-scorecard` isn't on the page, so it's safe to leave the script loaded site-wide if you ever want it on multiple pages.
 
 ## Kit (ConvertKit) configuration
 
